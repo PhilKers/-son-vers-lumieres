@@ -1,0 +1,141 @@
+{
+  "version": 2,
+  "layers": {
+    "accent": 30,
+    "rhythm": 20,
+    "ambiance": 10
+  },
+  "default_gm": 255,
+  "strobe": {
+    "max_rate": 4.0,
+    "min_interval": 0.25
+  },
+  "ramp": {
+    "max_step": 20,
+    "tick": 0.02
+  },
+  "speed_message": "QLC+API|setFunctionSpeed|{fid}|{ms}",
+  "fallback": {
+    "function": "101",
+    "gm": 40,
+    "timeout": 3.0
+  },
+  "fin_morceau": {
+    "gm": 0,
+    "function": null
+  },
+  "rules": {
+    "silence": {
+      "function": "101",
+      "mode": "hold",
+      "layer": "ambiance",
+      "gm": 90
+    },
+    "pads": {
+      "function": "102",
+      "mode": "hold",
+      "layer": "ambiance"
+    },
+    "energy_high": {
+      "function": "103",
+      "mode": "hold",
+      "layer": "ambiance",
+      "gm": 255,
+      "speed": "bpm"
+    },
+    "kick": {
+      "function": "104",
+      "mode": "trigger",
+      "duration": 0.08,
+      "layer": "rhythm"
+    },
+    "snare": {
+      "function": "105",
+      "mode": "trigger",
+      "duration": 0.06,
+      "layer": "rhythm"
+    },
+    "hihat": {
+      "function": "110",
+      "mode": "trigger",
+      "duration": 0.04,
+      "layer": "rhythm"
+    },
+    "snare_repeat": {
+      "function": "106",
+      "mode": "hold",
+      "layer": "rhythm"
+    },
+    "crash": {
+      "function": "107",
+      "mode": "trigger",
+      "duration": 0.2,
+      "layer": "accent",
+      "anim": {
+        "type": "strobe",
+        "rate": 4,
+        "duration": 0.4,
+        "channels": [
+          {
+            "addr": 21,
+            "hi": 255,
+            "lo": 0
+          }
+        ]
+      }
+    },
+    "fill": {
+      "function": "108",
+      "mode": "trigger",
+      "duration": 0.5,
+      "layer": "accent",
+      "anim": {
+        "type": "sweep",
+        "duration": 0.5,
+        "channels": [
+          {
+            "addr": 1,
+            "to": 200
+          },
+          {
+            "addr": 2,
+            "to": 60
+          }
+        ]
+      }
+    },
+    "voix": {
+      "function": "109",
+      "mode": "hold",
+      "layer": "accent",
+      "gm": 180,
+      "anim": {
+        "type": "snap",
+        "channels": [
+          {
+            "addr": 5,
+            "value": 128
+          }
+        ]
+      }
+    },
+    "bass_dominant": {
+      "function": "111",
+      "mode": "hold",
+      "layer": "rhythm"
+    },
+    "sidechain": {
+      "function": "112",
+      "mode": "hold",
+      "layer": "rhythm",
+      "speed": "bpm"
+    },
+    "arp_fast": {
+      "function": "113",
+      "mode": "hold",
+      "layer": "rhythm",
+      "speed": "bpm"
+    }
+  },
+  "_notes": "Adaptez les ID de fonctions et les adresses de canaux (addr) a votre patch QLC+. speed_message : si votre version de QLC+ n'accepte pas setFunctionSpeed, supprimez la cle speed_message (les regles 'speed' seront alors ignorees). Retirez une ligne pour desactiver une signature. fin_morceau : comportement a la fin de la chanson - {\"gm\": 0} = blackout, {\"gm\": 60, \"function\": \"101\"} = scene de repos a 60 %, {\"gm\": -1} = GM inchange."
+}

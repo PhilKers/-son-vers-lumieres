@@ -1,0 +1,1 @@
+{"rules": {"snare": {"function": "5", "mode": "trigger", "duration": 0.06, "layer": "rhythm"}, "crash": {"function": "7", "mode": "trigger", "duration": 0.2, "layer": "accent", "anim": {"type": "strobe", "rate": 4, "duration": 0.4, "channels": [{"addr": 21, "hi": 255, "lo": 0}]}}}}
